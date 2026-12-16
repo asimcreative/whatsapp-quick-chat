@@ -1,4 +1,4 @@
-# WhatsApp Quick Chat
+# Quick Chat Opener for WhatsApp
 
 Open a WhatsApp chat with any phone number **without saving it as a contact**.
 Select a number on any web page, right-click, and you are in the chat. Or type it
@@ -9,6 +9,9 @@ Built for the way numbers are actually written in Pakistan (`0300-1234567`,
 country too.
 
 Works in Google Chrome, Microsoft Edge, Brave and other Chromium browsers (Manifest V3).
+
+Not affiliated with WhatsApp or Meta. This is an independent tool that opens
+standard `wa.me` and WhatsApp Web chat links.
 
 ## Features
 
@@ -47,13 +50,15 @@ Works in Google Chrome, Microsoft Edge, Brave and other Chromium browsers (Manif
 There are no image files in this repository yet; here is what you will see.
 
 - **Popup (light theme):** a white card on a pale green-grey background. At the
-  top, the emerald speech-bubble icon, the title *WhatsApp Quick Chat* and a gear
+  top, the indigo icon (a white chat bubble with an amber lightning bolt), the
+  title *Quick Chat Opener for WhatsApp* and a gear
   button for settings. Below it, a large *Phone number* field; as you type, a
   green line underneath reads *Opens chat with +92 300 1234567*, or a red line
   explains what is wrong. Next comes the *Message* box with an *Insert template*
   dropdown, a two-way switch (*wa.me link* / *WhatsApp Web*) and a wide emerald
   *Open chat* button. Under the card are *Recent numbers* chips, a collapsible
-  *Templates* section and the footer *Developed by Asim Saleem*.
+  *Templates* section and the footer *Developed by Asim Saleem* with the line
+  *Not affiliated with WhatsApp or Meta.*
 - **Popup (dark theme):** the same layout on a near-black green background with
   bright emerald accents.
 - **Right-click menu:** select `0300-1234567` on a page and the context menu shows
@@ -80,7 +85,7 @@ The extension is not on the Chrome Web Store yet. Install it from source:
 2. Open `chrome://extensions` (Brave: `brave://extensions`).
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the `extension` folder inside the repository.
-5. Pin *WhatsApp Quick Chat* from the puzzle-piece menu so the icon is always visible.
+5. Pin *Quick Chat Opener for WhatsApp* from the puzzle-piece menu so the icon is always visible.
 
 ### Microsoft Edge
 
@@ -173,7 +178,7 @@ tests/                Unit tests
 
 ### Packaging
 
-`npm run zip` writes `dist/whatsapp-quick-chat-1.0.0.zip`, ready to upload to the
+`npm run zip` writes `dist/whatsapp-quick-chat-1.0.1.zip`, ready to upload to the
 Chrome Web Store or Edge Add-ons. The script refuses to run if the versions in
 `package.json` and `manifest.json` differ.
 

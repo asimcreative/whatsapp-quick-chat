@@ -1,8 +1,8 @@
 # Privacy Policy
 
-**WhatsApp Quick Chat** - last updated 16 December 2026
+**Quick Chat Opener for WhatsApp** - last updated 16 December 2026
 
-WhatsApp Quick Chat is a browser extension by Muhammad Asim Saleem. It is built
+Quick Chat Opener for WhatsApp is a browser extension by Muhammad Asim Saleem. It is built
 to do one thing, open a WhatsApp chat link, without collecting anything about you.
 
 ## What the extension stores

@@ -10,7 +10,7 @@ import { openUrl } from './lib/open.js';
 const MENU_ID = 'wqc-chat-with-selection';
 const BADGE_ERROR_COLOR = '#d93025';
 const BADGE_CLEAR_MS = 5000;
-const DEFAULT_TITLE = 'WhatsApp Quick Chat';
+const DEFAULT_TITLE = 'Quick Chat Opener for WhatsApp';
 
 const store = chromeStore();
 
@@ -27,7 +27,7 @@ chrome.runtime.onInstalled.addListener(() => {
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId !== MENU_ID) return;
   handleSelection(info.selectionText ?? '', tab).catch((error) => {
-    console.error('WhatsApp Quick Chat:', error);
+    console.error('Quick Chat Opener for WhatsApp:', error);
     flagInvalid(tab, info.selectionText ?? '', 'Something went wrong while opening the chat.');
   });
 });

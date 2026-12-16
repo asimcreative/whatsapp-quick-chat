@@ -458,6 +458,11 @@ input[aria-invalid="true"] {
   font-weight: 600;
 }
 
+.app-footer .footer-note {
+  display: block;
+  margin-top: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
