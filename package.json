@@ -30,7 +30,8 @@
   "scripts": {
     "test": "node --test \"tests/**/*.test.js\"",
     "icons": "node scripts/build-icons.mjs",
-    "zip": "node scripts/zip.mjs"
+    "zip": "node scripts/zip.mjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.0",
