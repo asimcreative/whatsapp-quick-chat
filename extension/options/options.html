@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp Quick Chat - Settings</title>
+  <link rel="stylesheet" href="../ui/common.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="options">
+    <header class="options-header">
+      <img src="../icons/icon48.png" width="40" height="40" alt="">
+      <div>
+        <h1>WhatsApp Quick Chat</h1>
+        <p>Settings are saved automatically and sync with your browser profile.</p>
+      </div>
+    </header>
+
+    <section class="card panel" aria-labelledby="numbers-title">
+      <h2 id="numbers-title">Numbers</h2>
+      <div class="setting">
+        <div class="setting-text">
+          <label for="country-code">Default country code</label>
+          <p class="setting-help">Used for numbers typed without a country code, such as <code>0300 1234567</code>. Numbers starting with <code>+</code> or <code>00</code> always keep their own code.</p>
+        </div>
+        <div class="setting-control">
+          <div class="prefix-input">
+            <span aria-hidden="true">+</span>
+            <input type="text" id="country-code" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="country-code-hint">
+          </div>
+          <p class="hint" id="country-code-hint" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card panel" aria-labelledby="opening-title">
+      <h2 id="opening-title">Opening chats</h2>
+      <div class="setting">
+        <div class="setting-text">
+          <span class="label" id="open-mode-label">Open with</span>
+          <p class="setting-help"><code>wa.me</code> lets you pick the WhatsApp app or WhatsApp Web. WhatsApp Web goes straight to the browser chat.</p>
+        </div>
+        <fieldset class="segmented setting-control" aria-labelledby="open-mode-label">
+          <legend>Open with</legend>
+          <input type="radio" name="openMode" id="mode-wame" value="wa.me">
+          <label for="mode-wame">wa.me link</label>
+          <input type="radio" name="openMode" id="mode-web" value="web">
+          <label for="mode-web">WhatsApp Web</label>
+        </fieldset>
+      </div>
+      <div class="setting">
+        <div class="setting-text">
+          <span class="label" id="open-in-label">Open chats in</span>
+          <p class="setting-help">Where the chat opens when you use the popup or the right-click menu.</p>
+        </div>
+        <fieldset class="segmented setting-control" aria-labelledby="open-in-label">
+          <legend>Open chats in</legend>
+          <input type="radio" name="openIn" id="in-new" value="new-tab">
+          <label for="in-new">New tab</label>
+          <input type="radio" name="openIn" id="in-current" value="current-tab">
+          <label for="in-current">Current tab</label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="card panel" aria-labelledby="templates-title">
+      <h2 id="templates-title">Message templates</h2>
+      <div class="setting">
+        <div class="setting-text">
+          <label for="default-template">Default template</label>
+          <p class="setting-help">Pre-filled in the popup and, if enabled below, added to chats opened from the right-click menu.</p>
+        </div>
+        <select id="default-template" class="setting-control"></select>
+      </div>
+      <div class="setting">
+        <div class="setting-text">
+          <label for="use-template-menu">Use the default template from the right-click menu</label>
+          <p class="setting-help">When off, right-click chats open with an empty message.</p>
+        </div>
+        <input type="checkbox" class="switch" id="use-template-menu">
+      </div>
+      <div id="template-editor" class="template-editor"></div>
+    </section>
+
+    <section class="card panel" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy</h2>
+      <div class="setting">
+        <div class="setting-text">
+          <label for="remember-recents">Remember my last 10 numbers</label>
+          <p class="setting-help">Stored only on this device and never synced or sent anywhere. Turning this off deletes the list.</p>
+        </div>
+        <input type="checkbox" class="switch" id="remember-recents">
+      </div>
+      <div class="setting">
+        <div class="setting-text">
+          <span class="label">Recent numbers</span>
+          <p class="setting-help" id="recent-count">No numbers saved.</p>
+        </div>
+        <button type="button" class="btn btn-danger setting-control" id="clear-recents">Clear recent numbers</button>
+      </div>
+    </section>
+
+    <section class="card panel" aria-labelledby="shortcut-title">
+      <h2 id="shortcut-title">Keyboard shortcut</h2>
+      <p class="setting-help">Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> to open the popup.
+        <button type="button" class="btn-link" id="open-shortcuts">Change shortcut</button></p>
+    </section>
+
+    <footer class="app-footer">
+      Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener" data-external>Asim Saleem</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="https://github.com/asimcreative/whatsapp-quick-chat" target="_blank" rel="noopener" data-external>Source on GitHub</a>
+      <span aria-hidden="true">&middot;</span>
+      <span id="version"></span>
+    </footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
