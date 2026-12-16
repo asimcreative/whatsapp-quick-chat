@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp Quick Chat</title>
+  <link rel="stylesheet" href="../ui/common.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="popup-header">
+      <img src="../icons/icon32.png" width="28" height="28" alt="">
+      <div class="popup-title">
+        <h1>WhatsApp Quick Chat</h1>
+        <p>Chat without saving the number</p>
+      </div>
+      <button type="button" class="icon-btn" id="open-options" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </header>
+
+    <div class="banner banner-error" id="menu-error" role="alert" hidden></div>
+
+    <form id="chat-form" class="card chat-card" novalidate>
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" spellcheck="false"
+               placeholder="0300 1234567 or +44 7911 123456" aria-describedby="phone-hint" autofocus>
+        <p id="phone-hint" class="hint" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="message">Message <span class="optional">(optional)</span></label>
+          <select id="template-picker" aria-label="Insert a saved template">
+            <option value="">Insert template</option>
+          </select>
+        </div>
+        <textarea id="message" name="message" rows="4" maxlength="2000" dir="auto"
+                  placeholder="Type a message to pre-fill in WhatsApp"></textarea>
+      </div>
+
+      <fieldset class="segmented" id="open-mode">
+        <legend>Open with</legend>
+        <input type="radio" name="openMode" id="mode-wame" value="wa.me">
+        <label for="mode-wame">wa.me link</label>
+        <input type="radio" name="openMode" id="mode-web" value="web">
+        <label for="mode-web">WhatsApp Web</label>
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary btn-block" id="open-chat">Open chat</button>
+      <p class="kbd-hint"><kbd>Enter</kbd> opens the chat, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> from the message</p>
+    </form>
+
+    <section class="section" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 id="recent-title">Recent numbers</h2>
+        <button type="button" class="btn-link" id="clear-recents" hidden>Clear all</button>
+      </div>
+      <ul class="recent-list" id="recent-list"></ul>
+      <p class="empty" id="recent-empty">Numbers you open will appear here.</p>
+    </section>
+
+    <details class="section templates-panel" id="templates-panel">
+      <summary><h2>Templates</h2><span class="summary-hint">Add, edit, choose default</span></summary>
+      <div id="template-editor" class="templates-body"></div>
+    </details>
+
+    <footer class="app-footer">
+      Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener" data-external>Asim Saleem</a>
+    </footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
