@@ -1,0 +1,33 @@
+{
+  "name": "whatsapp-quick-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension to open a WhatsApp chat with any number without saving the contact.",
+  "keywords": [
+    "chrome-extension",
+    "whatsapp",
+    "wa.me",
+    "pakistan",
+    "manifest-v3"
+  ],
+  "homepage": "https://github.com/asimcreative/whatsapp-quick-chat#readme",
+  "bugs": {
+    "url": "https://github.com/asimcreative/whatsapp-quick-chat/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asimcreative/whatsapp-quick-chat.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
