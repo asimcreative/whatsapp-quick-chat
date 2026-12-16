@@ -1,6 +1,6 @@
 {
   "name": "whatsapp-quick-chat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Chrome extension to open a WhatsApp chat with any number without saving the contact.",
   "keywords": [

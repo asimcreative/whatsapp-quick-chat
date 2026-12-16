@@ -119,7 +119,7 @@ try {
   await popup.goto(`${base}/popup/popup.html`);
 
   await step('popup renders header and branded footer', async () => {
-    assert.equal(await popup.locator('h1').textContent(), 'WhatsApp Quick Chat');
+    assert.equal(await popup.locator('h1').textContent(), 'Quick Chat Opener for WhatsApp');
     const footer = popup.locator('.app-footer a');
     assert.equal((await footer.textContent()).trim(), 'Asim Saleem');
     assert.equal(await footer.getAttribute('href'), 'https://www.asimsaleem.dev');
