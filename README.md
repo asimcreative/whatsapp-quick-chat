@@ -1,5 +1,7 @@
 # Quick Chat Opener for WhatsApp
 
+[![CI](https://github.com/asimcreative/whatsapp-quick-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/whatsapp-quick-chat/actions/workflows/ci.yml)
+
 Open a WhatsApp chat with any phone number **without saving it as a contact**.
 Select a number on any web page, right-click, and you are in the chat. Or type it
 into the popup, add a message, and press Enter.
@@ -130,7 +132,7 @@ Full details in [PRIVACY.md](PRIVACY.md).
 
 ## Development
 
-Requirements: Node.js 20 or newer.
+Requirements: Node.js 22 or newer.
 
 ```bash
 npm install        # dev tools only: sharp (icons) and playwright-core (smoke test)
