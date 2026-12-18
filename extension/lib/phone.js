@@ -40,14 +40,22 @@ export function isValidCountryCode(code) {
   return typeof code === 'string' && /^[1-9]\d{0,3}$/.test(code);
 }
 
+/** Quotes around a number and punctuation after it, picked up when selecting text in a sentence. */
+const LEADING_PUNCTUATION = /^["'\u201C\u201D\u2018\u2019\u00AB\u00BB]+/;
+const TRAILING_PUNCTUATION = /["'\u201C\u201D\u2018\u2019\u00AB\u00BB,;:!?\u060C\u061B\u061F]+$/;
+
 /**
- * Strips separators, a leading "tel:" and invisible marks, and converts digits to ASCII.
+ * Strips separators, surrounding quotes and punctuation, a leading "tel:" and
+ * invisible marks, and converts digits to ASCII.
  * @param {string} raw
  * @returns {string}
  */
 export function cleanNumber(raw) {
   return toAsciiDigits(String(raw ?? ''))
     .replace(/[​-‏‪-‮⁦-⁩﻿]/g, '')
+    .trim()
+    .replace(LEADING_PUNCTUATION, '')
+    .replace(TRAILING_PUNCTUATION, '')
     .trim()
     .replace(/^tel:/i, '')
     .replace(SEPARATORS, '');

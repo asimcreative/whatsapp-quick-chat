@@ -133,6 +133,14 @@ describe('normalizePhone: invalid input', () => {
     fail(undefined);
   });
 
+  it('ignores quotes and punctuation picked up with the selection', () => {
+    const expected = '923001234567';
+    for (const form of ['0300-1234567,', '+92 300 1234567;', '"0300-1234567"', '\u201C0300-1234567\u201D', '(0300) 1234567:', '0300-1234567!', '\u06F0\u06F3\u06F0\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u060C']) {
+      assert.equal(ok(form), expected, form);
+    }
+    fail('0300,1234567');
+  });
+
   it('rejects a + in the middle', () => {
     fail('0300+1234567');
   });

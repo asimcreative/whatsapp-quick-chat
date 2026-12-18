@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Numbers selected from a sentence with a trailing comma, semicolon, colon or exclamation mark (including the Urdu comma), or wrapped in straight or curly quotes, are no longer rejected as invalid by the "Chat on WhatsApp" menu and the popup.
+
 ## 1.0.1 - 2026-12-16
 
 ### Changed
