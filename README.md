@@ -159,7 +159,7 @@ tests/                Unit tests
 
 ### Packaging
 
-`npm run zip` writes `dist/whatsapp-quick-chat-1.0.1.zip`, ready to upload to the Chrome Web Store or Edge Add-ons. The script refuses to run if the versions in `package.json` and `manifest.json` differ.
+`npm run zip` writes `dist/whatsapp-quick-chat-1.0.2.zip`, ready to upload to the Chrome Web Store or Edge Add-ons. The script refuses to run if the versions in `package.json` and `manifest.json` differ.
 
 ## Roadmap
 
