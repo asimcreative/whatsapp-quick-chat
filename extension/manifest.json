@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Quick Chat Opener for WhatsApp",
   "short_name": "Quick Chat",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Open a WhatsApp chat with any phone number without saving the contact. Right-click a number or type it in.",
   "author": "Muhammad Asim Saleem",
   "homepage_url": "https://github.com/asimcreative/whatsapp-quick-chat",
