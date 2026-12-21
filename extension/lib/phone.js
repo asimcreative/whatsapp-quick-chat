@@ -62,6 +62,17 @@ export function cleanNumber(raw) {
 }
 
 /**
+ * "+44 (0)7911 123456" means: dial the 0 only inside the country. Removes the
+ * "(0)" of a number that starts with "+" or "00"; other brackets are left alone.
+ * @param {string} raw
+ * @returns {string}
+ */
+function dropBracketedTrunkZero(raw) {
+  const text = toAsciiDigits(String(raw ?? ''));
+  return /^(?:\+|00)/.test(cleanNumber(text)) ? text.replace(/\(\s*0\s*\)/, '') : text;
+}
+
+/**
  * @typedef {{ ok: true, digits: string } | { ok: false, reason: string }} NormaliseResult
  */
 
@@ -86,7 +97,7 @@ export function normalizePhone(raw, options = {}) {
     ? options.defaultCountryCode
     : PK_COUNTRY_CODE;
   const isPkDefault = countryCode === PK_COUNTRY_CODE;
-  const value = cleanNumber(raw);
+  const value = cleanNumber(dropBracketedTrunkZero(raw));
 
   if (value === '') {
     return { ok: false, reason: 'No number entered.' };

@@ -21,7 +21,7 @@ Not affiliated with WhatsApp or Meta. This is an independent tool that opens sta
 - **Right-click any selected number** and choose *Chat on WhatsApp with "..."*. The number is cleaned up and opened as `https://wa.me/<number>`, optionally with your default message already filled in.
 - **Smart number normalisation**
   - Pakistani mobiles in every common form: `03001234567`, `0300-1234567`, `(0300) 123 4567`, `+92 300 1234567`, `0092 300 1234567`, `923001234567`, `3001234567`. All become `923001234567`.
-  - Any international number that starts with `+` or `00`, e.g. `+44 7911 123456`.
+  - Any international number that starts with `+` or `00`, e.g. `+44 7911 123456` or `+44 (0)7911 123456`.
   - Spaces, dashes, dots, brackets, non-breaking spaces and invisible RTL marks are ignored.
   - Urdu (`۰۳۰۰`) and Arabic-Indic (`٠٣٠٠`) digits are converted.
   - Configurable default country code (default `92`) for numbers written without one.
