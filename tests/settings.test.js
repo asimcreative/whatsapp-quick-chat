@@ -131,6 +131,14 @@ describe('createStore', () => {
     assert.deepEqual(await store.getRecents(), []);
   });
 
+  it('wipes the numbers on this device when another browser turned recents off', async () => {
+    await store.rememberNumber('923001234567', 1);
+    // The synced setting arrives without saveSettings() running here.
+    await sync.set({ rememberRecents: false });
+    assert.deepEqual(await store.getRecents(), []);
+    assert.equal(local.data.has('recentNumbers'), false);
+  });
+
   it('does not record numbers when recents are turned off, and wipes existing ones', async () => {
     await store.rememberNumber('923001234567');
     await store.saveSettings({ rememberRecents: false });
