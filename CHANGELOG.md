@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Numbers selected from a sentence with a trailing comma, semicolon, colon or exclamation mark (including the Urdu comma), or wrapped in straight or curly quotes, are no longer rejected as invalid by the "Chat on WhatsApp" menu and the popup.
 - International numbers with the trunk zero in brackets, such as `+44 (0)7911 123456`, opened a chat with a wrong number (`4407911123456`). The `(0)` is now dropped. `+92 (0)300 1234567` was rejected and now works too.
+- Turning recent numbers off in one browser deleted the list there, but another browser with the same profile kept showing the numbers saved on that device, although the synced setting was off. The list is now deleted there too, the next time the popup or the options page opens.
 
 ## 1.0.1 - 2026-12-16
 

@@ -89,7 +89,13 @@ export function createStore({ sync, local }) {
     return next;
   }
 
+  /** The setting syncs, so another browser may have turned recents off: the list on this device goes too. */
   async function getRecents() {
+    const { rememberRecents } = await getSettings();
+    if (!rememberRecents) {
+      await local.remove(RECENTS_KEY);
+      return [];
+    }
     const data = await local.get(RECENTS_KEY);
     return sanitizeRecents(data[RECENTS_KEY]);
   }
