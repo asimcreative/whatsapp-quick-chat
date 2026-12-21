@@ -79,6 +79,14 @@ describe('normalizePhone: international numbers', () => {
     assert.equal(ok('+91 98765 43210'), '919876543210');
   });
 
+  it('drops a trunk zero in brackets after the country code', () => {
+    assert.equal(ok('+44 (0)7911 123456'), '447911123456');
+    assert.equal(ok('0049 (0) 1512 3456789'), '4915123456789');
+    assert.equal(ok('tel:+44(0)7911123456'), '447911123456');
+    assert.equal(ok('+92 (0)300 1234567'), '923001234567');
+    assert.equal(ok('(0)7911 123456', { defaultCountryCode: '44' }), '447911123456', 'national numbers keep their own rule');
+  });
+
   it('accepts a Pakistani landline when written internationally', () => {
     assert.equal(ok('+92 21 35123456'), '922135123456');
   });
