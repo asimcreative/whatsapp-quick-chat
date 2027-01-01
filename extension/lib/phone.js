@@ -42,7 +42,7 @@ export function isValidCountryCode(code) {
 
 /** Quotes around a number and punctuation after it, picked up when selecting text in a sentence. */
 const LEADING_PUNCTUATION = /^["'\u201C\u201D\u2018\u2019\u00AB\u00BB]+/;
-const TRAILING_PUNCTUATION = /["'\u201C\u201D\u2018\u2019\u00AB\u00BB,;:!?\u060C\u061B\u061F]+$/;
+const TRAILING_PUNCTUATION = /["'\u201C\u201D\u2018\u2019\u00AB\u00BB,;:!?\u060C\u061B\u061F\u06D4]+$/;
 
 /**
  * Strips separators, surrounding quotes and punctuation, a leading "tel:" and
