@@ -149,6 +149,13 @@ describe('normalizePhone: invalid input', () => {
     fail('0300,1234567');
   });
 
+  it('ignores the Urdu full stop after a number at the end of a sentence', () => {
+    for (const form of ['0300-1234567\u06D4', '\u06F0\u06F3\u06F0\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7 \u06D4']) {
+      assert.equal(ok(form), '923001234567', form);
+    }
+    fail('0300\u06D41234567');
+  });
+
   it('rejects a + in the middle', () => {
     fail('0300+1234567');
   });
